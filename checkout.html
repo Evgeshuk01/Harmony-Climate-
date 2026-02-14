@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harmony Climate — Оформлення замовлення</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <h1>Harmony Climate</h1>
+  <a href="index.html">Головна</a>
+  <a href="catalog.html">Каталог</a>
+  <a href="services.html">Послуги</a>
+  <a href="cart.html">
+    Кошик <span id="cartBadge" class="cart-badge">0</span>
+  </a>
+  <a href="checkout.html" class="active">Оформлення</a>
+  <a href="admin/admin-login.html" style="border-top: 1px solid var(--border); margin-top: 20px; padding-top: 20px; color: var(--gold); font-weight: 600;">⚙️ Адміністрація</a>
+</aside>
+
+<main class="main">
+  <!-- BREADCRUMBS -->
+  <nav class="breadcrumbs">
+    <a href="index.html">Головна</a>
+    <span>/</span>
+    <a href="catalog.html">Каталог</a>
+    <span>/</span>
+    <a href="cart.html">Кошик</a>
+    <span>/</span>
+    <span class="current">Оформлення</span>
+  </nav>
+
+  <section class="catalog-header">
+    <h2>Оформлення замовлення</h2>
+    <p class="muted">Завершіть ваше замовлення</p>
+  </section>
+
+  <div class="checkout-container">
+    <!-- LEFT: FORM -->
+    <section class="checkout-form">
+      <form id="checkoutForm">
+        <!-- STEP 1: CONTACT INFO -->
+        <div class="form-section">
+          <h3>1️⃣ Контактна інформація</h3>
+          <div class="form-row">
+            <input type="text" id="firstName" placeholder="Імʼя" required>
+            <input type="text" id="lastName" placeholder="Прізвище" required>
+          </div>
+          <div class="form-row">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="tel" id="phone" placeholder="Телефон" required>
+          </div>
+        </div>
+
+        <!-- STEP 2: DELIVERY -->
+        <div class="form-section">
+          <h3>2️⃣ Спосіб доставки</h3>
+          <div id="deliveryOptions" class="delivery-options"></div>
+        </div>
+
+        <!-- STEP 3: ADDRESS -->
+        <div class="form-section">
+          <h3>3️⃣ Адреса доставки</h3>
+          <div class="form-row">
+            <input type="text" id="city" placeholder="Місто" required>
+            <input type="text" id="street" placeholder="Вулиця" required>
+          </div>
+          <div class="form-row">
+            <input type="text" id="building" placeholder="Будинок" required>
+            <input type="text" id="apartment" placeholder="Квартира">
+          </div>
+        </div>
+
+        <!-- STEP 4: PAYMENT METHOD -->
+        <div class="form-section">
+          <h3>4️⃣ Спосіб оплати</h3>
+          <div id="paymentOptions" class="payment-options"></div>
+        </div>
+
+        <!-- STEP 5: ADDITIONAL INFO -->
+        <div class="form-section">
+          <h3>5️⃣ Додатково</h3>
+          <label class="checkbox">
+            <input type="checkbox" id="insurance">
+            <span>Страховка замовлення (+50 грн)</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="giftWrap">
+            <span>Подарункове упакування (+30 грн)</span>
+          </label>
+          <textarea id="notes" placeholder="Примітка до замовлення (опціонально)" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn-complete-order">Підтвердити замовлення</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: SUMMARY -->
+    <section class="order-summary">
+      <h3>📋 Резюме замовлення</h3>
+
+      <div id="summaryItems" class="summary-items"></div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-row">
+        <span>Сума товарів:</span>
+        <span id="summarySubtotal">0 грн</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Доставка:</span>
+        <span id="summaryDelivery">100 грн</span>
+      </div>
+
+      <div id="insuranceRow" class="summary-row" style="display: none;">
+        <span>Страховка:</span>
+        <span>+50 грн</span>
+      </div>
+
+      <div id="giftRow" class="summary-row" style="display: none;">
+        <span>Упакування:</span>
+        <span>+30 грн</span>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-row total">
+        <span>Всього:</span>
+        <span id="summaryTotal">0 грн</span>
+      </div>
+
+      <div class="security-info">
+        <p>🔒 Ваші дані захищені 256-bit SSL шифруванням</p>
+        <p>✓ Гарантія на усі товари</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

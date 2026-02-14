@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harmony Climate — Кошик</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <h1>Harmony Climate</h1>
+  <a href="index.html">Головна</a>
+  <a href="catalog.html">Каталог</a>
+  <a href="services.html">Послуги</a>
+  <a href="cart.html" class="active">
+    Кошик <span id="cartBadge" class="cart-badge">0</span>
+  </a>
+  <a href="checkout.html">Оформлення</a>
+  <a href="admin/admin-login.html" style="border-top: 1px solid var(--border); margin-top: 20px; padding-top: 20px; color: var(--gold); font-weight: 600;">⚙️ Адміністрація</a>
+</aside>
+
+<main class="main">
+  <!-- BREADCRUMBS -->
+  <nav class="breadcrumbs">
+    <a href="index.html">Головна</a>
+    <span>/</span>
+    <a href="catalog.html">Каталог</a>
+    <span>/</span>
+    <span class="current">Кошик</span>
+  </nav>
+
+  <section class="catalog-header">
+    <h2>Кошик покупок</h2>
+    <p class="muted">Переглядайте і керуйте своїми товарами</p>
+  </section>
+
+  <!-- EMPTY CART MESSAGE -->
+  <div id="emptyCart" class="empty-cart" style="display: none;">
+    <p>🛒 Ваш кошик порожній</p>
+    <a href="catalog.html" class="hero-btn">Перейти до каталогу</a>
+  </div>
+
+  <!-- CART CONTENT -->
+  <div id="cartContent" style="display: none;">
+    <!-- SORT OPTIONS -->
+    <div class="cart-toolbar">
+      <div class="sort-options">
+        <label>Сортувати:</label>
+        <select id="sortSelect">
+          <option value="date">За датою додавання</option>
+          <option value="price-asc">За ціною (зростання)</option>
+          <option value="price-desc">За ціною (спадання)</option>
+          <option value="name">За назвою</option>
+        </select>
+      </div>
+      <button id="clearCart" class="btn-clear">Очистити кошик</button>
+    </div>
+
+    <!-- CART ITEMS -->
+    <div class="cart-items-container">
+      <div id="cartItems" class="cart-items"></div>
+    </div>
+
+    <!-- TWO COLUMN LAYOUT -->
+    <div class="cart-bottom">
+      <!-- LEFT: RECOMMENDATIONS -->
+      <section class="recommendations-section">
+        <h3>🎁 Часто купують разом</h3>
+        <div id="recommendations" class="recommendations-grid"></div>
+      </section>
+
+      <!-- RIGHT: SUMMARY -->
+      <section class="cart-summary">
+        <h3>Резюме замовлення</h3>
+
+        <!-- DELIVERY INFO -->
+        <div class="delivery-info">
+          <p class="muted">Вільна доставка при сумі від <strong>50 000 грн</strong></p>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <p id="deliveryStatus" class="delivery-status"></p>
+        </div>
+
+        <!-- SUBTOTAL -->
+        <div class="summary-row">
+          <span>Сума товарів:</span>
+          <span id="subtotal">0 грн</span>
+        </div>
+
+        <!-- DELIVERY COST -->
+        <div class="summary-row">
+          <span>Доставка:</span>
+          <span id="deliveryCost">100 грн</span>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="summary-row total">
+          <span>Всього:</span>
+          <span id="totalPrice">0 грн</span>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <button id="checkoutBtn" class="btn-checkout">Оформити замовлення</button>
+        <a href="catalog.html" class="btn-continue">Продовжити покупки</a>
+      </section>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
